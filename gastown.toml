@@ -1,0 +1,37 @@
+[settings]
+image_name = "gastown-agent"
+image_tag = "latest"
+log_dir = ".gastown/logs"
+workspace_path = "C:/Users/Kyle/Documents/code/gastown-demos/openscad-exploration"
+timezone = "system"
+
+# OpenSCAD in Docker — Agent Orchestration
+# 
+# Agent execution order (staggered 15 min within each 2-hour cycle):
+#   :00 — Explorer (researches, populates WORKFLOW.md)
+#   :15 — Builder  (reads WORKFLOW.md, builds sample project)
+#   :30 — Renderer (reads WORKFLOW.md, renders outputs)
+#   :45 — Reviewer (reviews everything, refines WORKFLOW.md)
+#
+# After the first cycle, Reviewer's refined WORKFLOW.md feeds back
+# into subsequent Builder and Renderer runs — a self-improving loop.
+
+[[agent]]
+name = "explorer"
+schedule = "0 */30 * * * *"
+prompt_file = "prompts/explorer.md"
+
+[[agent]]
+name = "builder"
+schedule = "15 */30 * * * *"
+prompt_file = "prompts/builder.md"
+
+[[agent]]
+name = "renderer"
+schedule = "30 */30 * * * *"
+prompt_file = "prompts/renderer.md"
+
+[[agent]]
+name = "reviewer"
+schedule = "45 */30 * * * *"
+prompt_file = "prompts/reviewer.md"
